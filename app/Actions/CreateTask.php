@@ -10,6 +10,9 @@ use App\Models\User;
 
 final readonly class CreateTask
 {
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public function handle(User $user, array $data): Task
     {
         return Task::create([
