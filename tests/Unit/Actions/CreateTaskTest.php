@@ -39,4 +39,35 @@ final class CreateTaskTest extends TestCase
 
         $this->assertNull($task->description);
     }
+
+    public function test_it_persists_task_to_database(): void
+    {
+        $user = User::factory()->create();
+        $action = new CreateTask;
+
+        $task = $action->handle($user, [
+            'title' => 'Database Test',
+            'description' => 'Description',
+        ]);
+
+        $this->assertDatabaseHas('tasks', [
+            'id' => $task->id,
+            'user_id' => $user->id,
+            'title' => 'Database Test',
+            'description' => 'Description',
+            'status' => TaskStatus::PENDING->value,
+        ]);
+    }
+
+    public function test_it_creates_task_with_pending_status_by_default(): void
+    {
+        $user = User::factory()->create();
+        $action = new CreateTask;
+
+        $task = $action->handle($user, [
+            'title' => 'Pending Task',
+        ]);
+
+        $this->assertEquals(TaskStatus::PENDING, $task->status);
+    }
 }
