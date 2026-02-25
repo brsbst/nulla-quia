@@ -18,7 +18,7 @@ final class CompleteTaskTest extends TestCase
         $task = Task::factory()->for($user)->create([
             'status' => TaskStatus::PENDING,
         ]);
-        $action = new CompleteTask();
+        $action = new CompleteTask;
 
         $completedTask = $action->handle($task);
 

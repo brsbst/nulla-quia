@@ -14,7 +14,7 @@ final class CreateTaskTest extends TestCase
     public function test_it_creates_a_task_for_user(): void
     {
         $user = User::factory()->create();
-        $action = new CreateTask();
+        $action = new CreateTask;
 
         $task = $action->handle($user, [
             'title' => 'Test Task',
@@ -31,7 +31,7 @@ final class CreateTaskTest extends TestCase
     public function test_it_creates_task_without_description(): void
     {
         $user = User::factory()->create();
-        $action = new CreateTask();
+        $action = new CreateTask;
 
         $task = $action->handle($user, [
             'title' => 'Test Task',

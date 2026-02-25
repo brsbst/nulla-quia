@@ -18,6 +18,7 @@ final class Task extends Model
         'title',
         'description',
         'status',
+        'completed_at',
     ];
 
     protected $casts = [

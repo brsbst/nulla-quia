@@ -29,17 +29,17 @@
     },
     "scripts": {
         "check": [
-            "@validate",
-            "@audit",
+            "@validate-json",
+            "@security-audit",
             "@test",
             "@phpstan",
             "@pint"
         ],
-        "validate": "composer validate --strict",
-        "audit": "composer audit",
-        "test": "phpunit",
-        "phpstan": "phpstan analyse --configuration=phpstan.neon --memory-limit=512M",
-        "pint": "pint --test"
+        "validate-json": "composer validate --strict",
+        "security-audit": "composer audit",
+        "test": "vendor/bin/phpunit",
+        "phpstan": "vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=512M",
+        "pint": "vendor/bin/pint --test"
     },
     "config": {
         "optimize-autoloader": true,
