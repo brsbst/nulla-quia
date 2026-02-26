@@ -56,6 +56,7 @@ final class CreateTaskTest extends TestCase
             'title' => 'Database Test',
             'description' => 'Description',
             'status' => TaskStatus::PENDING->value,
+            'slug' => 'database-test',
         ]);
     }
 
@@ -69,5 +70,44 @@ final class CreateTaskTest extends TestCase
         ]);
 
         $this->assertEquals(TaskStatus::PENDING, $task->status);
+    }
+
+    public function test_it_generates_slug_from_title(): void
+    {
+        $user = User::factory()->create();
+        $action = new CreateTask;
+
+        $task = $action->handle($user, [
+            'title' => 'Test Task Title',
+        ]);
+
+        $this->assertEquals('test-task-title', $task->slug);
+    }
+
+    public function test_it_truncates_long_slugs_to_fifty_characters(): void
+    {
+        $user = User::factory()->create();
+        $action = new CreateTask;
+        $longTitle = 'This is a very long task title that should be truncated to fifty characters maximum in the slug generation process';
+
+        $task = $action->handle($user, [
+            'title' => $longTitle,
+        ]);
+
+        $this->assertLessThanOrEqual(50, strlen($task->slug));
+        $this->assertStringStartsWith('this-is-a-very-long-task-title-that-should-be', $task->slug);
+    }
+
+    public function test_it_allows_custom_slug_to_be_provided(): void
+    {
+        $user = User::factory()->create();
+        $action = new CreateTask;
+
+        $task = $action->handle($user, [
+            'title' => 'Test Task Title',
+            'slug' => 'custom-slug',
+        ]);
+
+        $this->assertEquals('custom-slug', $task->slug);
     }
 }

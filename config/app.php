@@ -20,5 +20,6 @@ return [
     'task' => [
         'max_title_length' => (int) env('TASK_MAX_TITLE_LENGTH', 255),
         'max_description_length' => (int) env('TASK_MAX_DESCRIPTION_LENGTH', 1000),
+        'max_slug_length' => (int) env('TASK_MAX_SLUG_LENGTH', 50),
     ],
 ];

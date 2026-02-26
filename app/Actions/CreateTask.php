@@ -18,6 +18,7 @@ final readonly class CreateTask
         return Task::create([
             'user_id' => $user->id,
             'title' => $data['title'],
+            'slug' => $data['slug'] ?? null,
             'description' => $data['description'] ?? null,
             'status' => TaskStatus::PENDING,
         ]);

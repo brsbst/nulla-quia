@@ -15,9 +15,12 @@ final class TaskFactory extends Factory
 
     public function definition(): array
     {
+        $title = $this->faker->sentence();
+
         return [
             'user_id' => User::factory(),
-            'title' => $this->faker->sentence(),
+            'title' => $title,
+            'slug' => Task::generateSlug($title),
             'description' => $this->faker->paragraph(),
             'status' => TaskStatus::PENDING,
         ];
